@@ -20,10 +20,38 @@ test('get started link', async ({ page }) => {
 });
 
 test('login qazando', async ({ page }) => {
-  await page.goto('https://automationpratice.com.br/register');
+  await page.goto('/register');
   await page.locator('#user').fill('Alexsandro Amancio')
   await page.locator('#email').fill('alex@teste.com')
   await page.locator('#password').fill('123456')
   await page.getByRole('button', { name: 'Cadastrar' }).click()
   await expect(page.getByRole('heading', { name: 'Cadastro realizado!' })).toBeVisible();
+});
+
+
+test('cadastro nome vazio', async ({ page }) => {
+  await page.goto('/register');
+  await page.locator('#user').fill('')
+  await page.locator('#email').fill('alex@teste.com')
+  await page.locator('#password').fill('123456')
+  await page.getByRole('button', { name: 'Cadastrar' }).click()
+  await expect(page.getByText('O campo nome deve ser prenchido')).toBeVisible();
+});
+
+test('cadastro email vazio', async ({ page }) => {
+  await page.goto('/register');
+  await page.locator('#user').fill('Alexsandro Amancio')
+  await page.locator('#email').fill('')
+  await page.locator('#password').fill('123456')
+  await page.getByRole('button', { name: 'Cadastrar' }).click()
+  await expect(page.getByText('O campo e-mail deve ser prenchido corretamente')).toBeVisible();
+});
+
+test('cadastro senha inválida', async ({ page }) => {
+  await page.goto('/register');
+  await page.locator('#user').fill('Alexsandro Amancio')
+  await page.locator('#email').fill('alex@teste.com')
+  await page.locator('#password').fill('123')
+  await page.getByRole('button', { name: 'Cadastrar' }).click()
+  await expect(page.getByText('O campo senha deve ter pelo menos 6 dígitos')).toBeVisible();
 });
